@@ -101,7 +101,7 @@ function MuddaList({ periods, at, tz, end }: { periods: DashaPeriod[]; at: Date;
   );
 }
 
-function Overview({ r, ctx, natal, tz }: { r: VarshaReport; ctx: StudioCtx; natal: StudioCtx; tz?: string }) {
+function Overview({ r, ctx, tz }: { r: VarshaReport; ctx: StudioCtx; tz?: string }) {
   return (
     <div className="grid min-w-0 gap-2">
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
@@ -114,7 +114,6 @@ function Overview({ r, ctx, natal, tz }: { r: VarshaReport; ctx: StudioCtx; nata
       <div className="grid gap-2 lg:grid-cols-2">
         <div className="grid content-start gap-2">
           <Pane title={`Running Mudda dasha · ${r.v.year}`} bodyClass="p-2"><MuddaList periods={r.mudda} at={r.v.at} tz={tz} end={new Date(r.v.at.getTime() + 365.25 * 86400000)} /></Pane>
-          <D1Pane {...natal} d1Title="D1 - Natal Chart (for comparison)" />
         </div>
         <PlanetPosPane {...ctx} className="self-start" />
       </div>
@@ -251,7 +250,7 @@ export default function VarshaphalStudio() {
     content = natalChart && !natalChart.timeKnown
       ? <p className="p-6 text-[13px] text-[var(--st-ink)]">The Varshaphal needs an exact birth time, because the annual Lagna and Muntha depend on the Lagna. Edit the birth details to add it.</p>
       : S.welcome("Enter birth details to open the Varshaphal (annual chart). Pick any year with the arrows. Everything is calculated in your browser.");
-  } else if (tab === "kundli") content = <Overview r={r} ctx={ctx} natal={natal} tz={tz} />;
+  } else if (tab === "kundli") content = <Overview r={r} ctx={ctx} tz={tz} />;
   else if (tab === "officials") content = <Officials r={r} />;
   else if (tab === "mudda") content = <Pane title={`Mudda dasha · Varsha ${year}`} bodyClass="p-2"><MuddaList periods={r.mudda} at={r.v.at} tz={tz} end={new Date(r.v.at.getTime() + 365.25 * 86400000)} /><div className="pt-2"><MethodNote>Vimshottari order from the Varsha Moon, 120 years compressed into 360 days. Click a period to open its sub-periods.</MethodNote></div></Pane>;
   else if (tab === "yogas") content = <Yogas r={r} />;
@@ -299,7 +298,7 @@ export default function VarshaphalStudio() {
         <HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Varshaphal Studio" lines={[
           "Open or create a chart with the New and Open buttons. The annual chart needs an exact birth time.",
           "Use the left and right arrows beside the year, or the year dropdown, to move to any Varsha year. The page shows the chart for that year's solar return.",
-          "Varsha Kundli shows the annual D1, Chalit, Navamsa and Sarvashtakavarga with the Key information panel, the running Mudda dasha and the natal chart for comparison.",
+          "Varsha Kundli shows the annual D1, Chalit, Navamsa and Sarvashtakavarga with the Key information panel and the running Mudda dasha.",
           "Muntha & Year Lord lists the five officials and why one is chosen. Tajik Yogas, Sahams, Month by Month and Year Reading complete the annual report.",
           "Printing prints the Varsha Kundli page. Everything is for reflection, not a guarantee.",
         ]} />
