@@ -10,7 +10,7 @@
 // Keep this file free of imports: vite.config.ts reads it directly.
 
 /** URL prefixes that are closed. */
-export const LOCKED_PREFIXES = ["/puja-homam", "/pooja", "/astrologers", "/shop", "/store", "/business"] as const;
+export const LOCKED_PREFIXES = ["/puja-homam", "/pooja", "/astrologers", "/shop", "/store", "/business", "/library"] as const;
 
 /** Source files and folders (relative to src/) that must never reach the browser. */
 export const LOCKED_SOURCES = [

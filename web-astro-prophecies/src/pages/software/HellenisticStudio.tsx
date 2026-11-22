@@ -13,6 +13,7 @@ import {
   SEVEN, isDay, lots, dignity, boundLord, decanLord, domicileLord, exaltLord, tripLords, JOYS, WS_HOUSE, HOUSE_TOPICS, zrL1, zrL2, firdaria, P_NAME, P_SIG, MINOR_YEARS, type ZRPeriod,
 } from "@/lib/astro/hellenistic-pro";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "chart", label: "Chart & Sect", icon: Sunrise },
@@ -62,7 +63,7 @@ export default function HellenisticStudio() {
       mark={<span className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--st-title-ink)] text-[12px] font-bold text-[var(--st-title-ink)]">⊗</span>}
       toolbar={<>{S.toolbar}<ToolSep /><ToolSelect<"spirit" | "fortune"> label="Release from" value={zrLot} onChange={(v) => { setZrLot(v); go("zr"); }} options={[{ id: "spirit", label: "Lot of Spirit (career)" }, { id: "fortune", label: "Lot of Fortune (body)" }]} /></>}
       status={data?.chart.timeKnown ? <><span>{isDay(data.chart) ? "Day chart" : "Night chart"}</span><span>· Tropical · Whole-sign places</span><span className="hidden sm:inline">· Traditional seven planets</span></> : <span>{data ? "Birth time needed" : "No chart open"}</span>}
-      disclaimer="Hellenistic astrology is a historical tradition presented for study and reflection, not prediction."
+      disclaimer={disclaim("Hellenistic astrology is a historical tradition presented for study and reflection, not prediction.")}
       dialogs={<>{S.dialogs}<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Hellenistic Studio" lines={[
         "Open a chart with a birth time; saved charts are shared with every program.",
         "Chart & Sect: day or night chart, benefic and malefic of the sect, and planetary condition.",

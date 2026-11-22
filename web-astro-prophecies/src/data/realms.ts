@@ -1,3 +1,4 @@
+import { DISCLAIMER_SHORT } from "@/config/disclaimer";
 // The "realms": each tradition or service is a sub-site with its own landing page.
 export type Tone = "purple" | "saffron" | "magenta";
 export interface Realm {
@@ -46,5 +47,4 @@ export const NAV_LINKS = [
   { label: "Famous Charts", key: "nav.famous", path: "/famous" },
 ] as const;
 
-export const SHORT_DISCLAIMER =
-  "Astro Prophecies offers guidance based on traditional belief systems for reflection and education. Knowledge here comes from the shastras and classic books of the sages and gurus and is directional information only; we do not claim any event will happen as written. Readings are interpretive, not guaranteed, and are not a substitute for medical, legal, financial or psychological advice.";
+export const SHORT_DISCLAIMER = DISCLAIMER_SHORT;

@@ -1,3 +1,4 @@
+import { disclaim } from "@/config/disclaimer";
 // Famous Charts: historical (deceased) figures only, factual data only.
 // No predictions or character judgements about any real person are made.
 // Birth times are shown only when a cited source establishes them (with the
@@ -292,4 +293,4 @@ export const RELIABILITY: Record<string, { label: string; meaning: string }> = {
 };
 
 export const FAMOUS_DISCLAIMER =
-  "Charts of public figures are shown for education only, using publicly documented birth data. We make no predictions or judgements about any real person. Astro Prophecies is not affiliated with, endorsed by, or connected to the person shown, their family, estate or any organisation associated with them.";
+  disclaim("Charts of public figures are shown for education only, using publicly documented birth data. We make no predictions or judgements about any real person. Astro Prophecies is not affiliated with, endorsed by, or connected to the person shown, their family, estate or any organisation associated with them.");

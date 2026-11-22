@@ -14,6 +14,7 @@ import { formatDate, type BirthInput } from "@/lib/astro/time";
 import { REPORT_TYPES, TIER_LIST, PRICING, tierOf, inr, type ReportId, type TierId } from "@/config/reports";
 import { buildReport, type Report } from "@/lib/reports";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const ICONS = { natal: Star, year: CalendarDays, num: Hash, grid: Grid3x3, kp: Compass, dasha: Hourglass, match: HeartHandshake, ask: CircleHelp, bazi: Sparkles };
 const A4_PX = 793.7;
@@ -95,7 +96,7 @@ export default function Reports() {
   const gstText = PRICING.gstNote[PRICING.gst];
 
   return (
-    <PageShell title="Reports" disclaimer="Reports are guidance for reflection, never a guarantee, and not medical, legal or financial advice.">
+    <PageShell title="Reports" disclaimer={disclaim("Reports are offered for reflection.")}>
       <PageHeader title="Reports" crumbs={[]} subtitle="Personal, printable A4 reports from your birth details, in three depths: Basic, Intermediate and Advanced." />
       {isLoading ? <Container className="py-16"><Loader2 className="mx-auto h-6 w-6 animate-spin text-plum" aria-label="Loading" /></Container> : !user ? <Gate /> : (
         <Container className="grid gap-6 py-8">

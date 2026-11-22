@@ -4,10 +4,12 @@ import { useAuth } from "@/hooks/useAuth";
 import { GoogleMark } from "@/components/chat/ChatParts";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { signInOpen } from "@/config/access";
 
 /** "Continue with Google" button for places that show account content. */
 export function SignInButton({ compact, className, label = "Continue with Google" }: { reason?: string; compact?: boolean; className?: string; label?: string }) {
   const { signIn, isSigningIn, error } = useAuth();
+  if (!signInOpen()) return null;
   return (
     <div className={className}>
       <button type="button" onClick={() => void signIn("google")} disabled={isSigningIn}
@@ -32,6 +34,7 @@ export function AccountMenu({ full }: { full?: boolean }) {
   const { user, isLoading, isSigningIn, signIn, signOut } = useAuth();
   if (isLoading) return <span className={cn("inline-block animate-pulse rounded-full bg-plum/10", full ? "h-9 w-full" : "h-8 w-8")} aria-hidden />;
   if (!user) {
+    if (!signInOpen()) return null;
     return (
       <button type="button" onClick={() => void signIn("google")} disabled={isSigningIn}
         className={cn("inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-plum/20 bg-white text-sm font-semibold text-plum shadow-sm transition hover:shadow-md active:scale-[.98] disabled:opacity-60", full ? "w-full justify-center px-4 py-2" : "px-2.5 py-1.5 sm:px-3")}>

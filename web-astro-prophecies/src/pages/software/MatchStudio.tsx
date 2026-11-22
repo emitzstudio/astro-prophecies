@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { useSavedCharts, type SavedChart } from "@/lib/storage";
 import { useVaultList } from "@/hooks/useAccount";
 import { matchLinks, overlay, firstSign, HOUSE_THEME, type Link } from "@/lib/astro/match-links";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "milan", label: "Guna Milan", icon: Heart },
@@ -165,7 +166,7 @@ export default function MatchStudio() {
         <ToolSelect<ChartStyle> label="Chart style" value={style} onChange={(v) => { setStyle(v); if (ready) go("charts"); }} options={CHART_STYLES.filter((s) => s.id !== "wheel")} />
       </>}
       status={ready ? <><span>{total} of 36 gunas</span><span>· Lahiri · whole-sign</span><span className="hidden sm:inline">· Moon-based comparison</span></> : <span>{a || b ? "One more person needed" : "Enter two people to compare"}</span>}
-      disclaimer="Match making is a cultural tradition offered for reflection. Never use a score to pressure, shame or reject anyone."
+      disclaimer={disclaim("Match making is a cultural tradition offered for reflection. Never use a score to pressure, shame or reject anyone.")}
       dialogs={<>
         <Dialog open={edit !== null} onOpenChange={(o) => !o && setEdit(null)}>
           <DialogContent className="max-h-[90vh] overflow-y-auto border-gold/50 bg-cream sm:max-w-xl">

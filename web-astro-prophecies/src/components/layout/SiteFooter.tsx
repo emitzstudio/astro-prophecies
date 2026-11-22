@@ -6,6 +6,7 @@ import { isAdminOnly } from "@/config/access";
 import { useIsAdmin } from "@/components/RequireAdmin";
 import { Logo } from "./SiteHeader";
 import { Sparkle } from "@/components/ornaments";
+import { DISCLAIMER_SHORT } from "@/config/disclaimer";
 
 const LEGAL = [
   ["Disclaimer", "/legal/disclaimer"], ["Terms of use", "/legal/terms"], ["Privacy", "/legal/privacy"],
@@ -71,7 +72,7 @@ export function DisclaimerStrip({ text, cosmic = false }: { text?: string; cosmi
       <div className="mx-auto flex max-w-[1320px] items-center gap-4 px-4 py-5 sm:px-6">
         <div className="hidden h-px flex-1 bg-gold/50 xl:block" />
         <p className={`max-w-none text-center min-w-0 text-balance text-[13px] sm:text-sm ${cosmic ? "text-cream/85" : "text-plum/80"}`}>
-          {text ?? "Astro Prophecies offers guidance based on traditional belief systems. Knowledge from the shastras, directional only; no claim that events will happen as written."}{" "}
+          {text ?? DISCLAIMER_SHORT}{" "}
           <Link to="/legal/disclaimer" className={`whitespace-nowrap font-semibold underline underline-offset-2 ${cosmic ? "text-gold-soft" : "text-teal-deep"}`}>Read the disclaimer →</Link>
         </p>
         <div className="hidden h-px flex-1 bg-gold/50 xl:block" />

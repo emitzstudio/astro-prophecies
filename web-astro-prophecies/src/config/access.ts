@@ -17,6 +17,20 @@ export function isPremiumPath(path: string) {
 }
 export const PREMIUM_TIP = "Premium (paid) feature. Open to the administrator only for now.";
 
+/**
+ * Google sign-in is paused for the public for now. Everything that needs an account
+ * (saved charts, AI questions, reports) stays quiet. Set to false to bring it back.
+ * The administrator can still sign in by opening any page once with ?staff=1.
+ */
+export const SIGN_IN_PAUSED = true;
+export function signInOpen(): boolean {
+  if (!SIGN_IN_PAUSED) return true;
+  try {
+    if (window.location.search.includes("staff=1")) localStorage.setItem("ap.staff", "1");
+    return localStorage.getItem("ap.staff") === "1";
+  } catch { return false; }
+}
+
 export function isAdminEmail(email?: string | null) {
   return !!email && email.trim().toLowerCase() === ADMIN_EMAIL;
 }

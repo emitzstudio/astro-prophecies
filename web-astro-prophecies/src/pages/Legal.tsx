@@ -2,17 +2,16 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowRight, FileText, Info } from "lucide-react";
 import { PageShell, PageHeader, Container } from "@/components/layout/PageShell";
 import NotFound from "./NotFound";
+import { DISCLAIMER_CLAUSES } from "@/config/disclaimer";
 
 interface Doc { slug: string; title: string; summary: string; sections: { h: string; p: string[] }[] }
 
 const DOCS: Doc[] = [
   {
-    slug: "disclaimer", title: "Disclaimer", summary: "What astrology on this site is, and what it is not.",
+    slug: "disclaimer", title: "Disclaimer", summary: "Important legal notice about the nature and limits of the content on this website.",
     sections: [
-      { h: "Belief-based guidance", p: ["Astro Prophecies presents astrology, numerology, tarot, Vastu and related practices as traditional belief systems. Readings are interpretive and are not scientifically validated or guaranteed.", "Nothing on this site is a prediction of fact. Please use it for reflection, culture and study."] },
-      { h: "Knowledge from the shastras, directional only", p: ["The readings on this site draw on knowledge from the shastras and classic books handed down by sages and gurus, including palmistry, graphology, astrology and related traditions. Please take them as directional information only, for reflection and learning.", "We do not claim that any event will happen as written. Timing windows and life-area scores describe themes and tendencies, never certainties, and are worded gently on purpose: nothing here is meant to frighten or worry anyone."] },
-      { h: "Not professional advice", p: ["Nothing here is medical, psychological, legal, financial or investment advice. For decisions about health, money, law or safety, consult a qualified professional.", "If you are in distress or thinking about harming yourself, contact local emergency services or a crisis line straight away."] },
-      { h: "Photos used in Palmistry and Graphology", p: ["Palm and signature photos are measured inside your browser on your own device. They are not uploaded, stored or shared, and disappear when you erase them or close the page."] },
+      ...DISCLAIMER_CLAUSES,
+      { h: "Photos used in Palmistry and Graphology", p: ["Palm, signature and handwriting photos are measured inside your browser on your own device. They are not uploaded, stored or shared, and disappear when you erase them or close the page."] },
       { h: "Calculations", p: ["Charts are computed deterministically in your browser using the open-source astronomy-engine library. Positions are typically accurate to about one arc-minute. Different software, ayanamsas and house systems can give different results; this is expected.", "No artificial intelligence is used to calculate charts or invent readings."] },
       { h: "Age", p: ["Matching and consultation features are intended for adults."] },
     ],
@@ -22,7 +21,7 @@ const DOCS: Doc[] = [
     sections: [
       { h: "Using the site", p: ["You may use the free tools for personal, non-commercial purposes. Please do not use the site to harass, profile or make claims about real living people.", "Do not enter another person's birth details without their consent."] },
       { h: "Content", p: ["Charts of countries, states, political parties and historical figures use public-record dates and are for study only; they make no claim about, and are not an endorsement of, any party, leader or person. Party names and symbols are the property of their owners and are shown only to identify them. Guides and interpretations on this site are original writing. Classical texts are referred to by name and chapter where relevant; we do not reproduce copyrighted translations."] },
-      { h: "AI astrologer chat", p: ["The AI astrologer is an automated program, not a person. It interprets a chart that this site calculates; it can be wrong and is for reflection only — never medical, legal, financial or safety advice.", "A Google sign-in is required. Each person may use one free session per 24 hours (8 questions or 8 minutes, whichever ends first). If a free session has already been started from the same IP address with a different Google account in the last 24 hours, a new free session is refused until 24 hours have passed or credits are used. Creating extra accounts to get around this limit is not allowed.", "Credit packs are not on sale yet. Their prices and refund terms will be published here before any payment is accepted."] },
+      { h: "AI astrologer chat", p: ["The AI astrologer is an automated program, not a person. It interprets a chart that this site calculates; it can be wrong and is for reflection only — never medical, legal, financial or safety advice.", "Sign-in is required when this feature is open (it is paused for now). Each person may use one free session per 24 hours (8 questions or 8 minutes, whichever ends first). If a free session has already been started from the same IP address with a different Google account in the last 24 hours, a new free session is refused until 24 hours have passed or credits are used. Creating extra accounts to get around this limit is not allowed.", "Credit packs are not on sale yet. Their prices and refund terms will be published here before any payment is accepted."] },
       { h: "Paid services", p: ["Consultations and temple puja & homam services are not yet open.", "The Shop and Business sections let you place order requests and quote requests. No payment is taken on this website. Prices shown are indicative until an order is confirmed with you directly; payment (cash on delivery, UPI or bank transfer, or a proforma invoice for businesses) is arranged only after that confirmation.", "Separate terms, including the operating business's legal details, returns policy and governing law, will be published here before any payment is accepted."] },
       { h: "Changes", p: ["These terms are a draft and may change. The date of each revision will be shown on this page."] },
     ],

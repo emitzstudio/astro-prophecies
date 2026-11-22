@@ -15,6 +15,7 @@ import { ordinal } from "@/lib/ask";
 import { useAskChat, mmss, when } from "@/lib/useAskChat";
 import { PLANET_NAMES, SIGNS, VEDIC_PLANETS } from "@/lib/astro/constants";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 export default function AskPage() {
   const birth = useBirthFromQuery();
@@ -72,7 +73,7 @@ function AskInner() {
   const curP = params.get("pl");
 
   return (
-    <PageShell title={`${topic.title} · AI prediction`} disclaimer="AI predictions interpret a chart calculated by our engine. They are for reflection only — not medical, legal or financial advice.">
+    <PageShell title={`${topic.title} · AI prediction`} disclaimer={disclaim("AI predictions interpret a chart calculated by our engine. They are for reflection only — not medical, legal or financial advice.")}>
       <section className="band-cosmic relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_10%,hsl(var(--saffron)/0.28),transparent_55%),radial-gradient(ellipse_at_10%_100%,hsl(var(--magenta)/0.22),transparent_50%)]" />
         <Container className="relative grid items-center gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-10">

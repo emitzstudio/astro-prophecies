@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState, type ComponentType, type CSSProperties, t
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Columns2, Clock, FilePlus2, LayoutTemplate, RotateCcw, FolderOpen, Link2, Maximize2, Minimize2, PencilLine, Save, Search, Star, Globe2, Trash2, X, Home, type LucideIcon } from "lucide-react";
-import { SignInButton } from "@/components/account/AccountParts";
 import {
   Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent,
 } from "@/components/ui/menubar";
@@ -380,9 +379,9 @@ export function useBirthStudio(path: string, opts: { defaultTab: string; appName
         <DialogContent className="border-gold/50 bg-cream sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="font-display text-2xl text-plum">Open saved chart</DialogTitle>
-            <DialogDescription>{signedIn ? "Your private charts, the Famous Charts, then countries and states. They open in every program." : "Sign in with Google to open your saved charts and the Famous Charts."}</DialogDescription>
+            <DialogDescription>{signedIn ? "Your private charts, the Famous Charts, then countries and states. They open in every program." : "Saved charts are paused for now. Enter birth details to open any program."}</DialogDescription>
           </DialogHeader>
-          {!signedIn ? <SignInButton reason="Sign in with Google to open your saved charts and the Famous Charts." /> : charts.length === 0 ? <p className="text-sm text-plum/70">No saved charts yet. Open a chart and choose File › Save chart.</p> : (
+          {!signedIn ? null : charts.length === 0 ? <p className="text-sm text-plum/70">No saved charts yet. Open a chart and choose File › Save chart.</p> : (
             <div className="space-y-2">
             <div className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-plum/50" aria-hidden />
@@ -421,7 +420,7 @@ export function useBirthStudio(path: string, opts: { defaultTab: string; appName
           </button>
         </Pane>
         <Pane title={`My saved charts (${charts.length})`} bodyClass="p-1.5">
-          {!signedIn ? <div className="p-2"><p className="mb-2 text-[12.5px] text-[var(--st-ink)]/65">Sign in with Google to see your saved charts and the Famous Charts here.</p><SignInButton compact reason="Sign in with Google to see your saved charts and the Famous Charts." /></div> : charts.length === 0 ? <p className="p-2 text-[12.5px] text-[var(--st-ink)]/65">No saved charts yet. Use File › Save chart after opening one — saved charts open in every program.</p> : (
+          {!signedIn ? <p className="p-2 text-[12.5px] text-[var(--st-ink)]/65">Saved charts are paused for now. Open a chart with its birth details.</p> : charts.length === 0 ? <p className="p-2 text-[12.5px] text-[var(--st-ink)]/65">No saved charts yet. Use File › Save chart after opening one — saved charts open in every program.</p> : (
             <>
             <div className="relative p-1.5">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" aria-hidden />

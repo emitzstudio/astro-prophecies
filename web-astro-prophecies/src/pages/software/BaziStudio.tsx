@@ -13,6 +13,7 @@ import {
 import { ELEMENT_NOTES } from "@/data/interp";
 import { cn } from "@/lib/utils";
 import { BrandWatermark } from "@/components/BrandWatermark";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "pillars", label: "Four Pillars", icon: Columns4 },
@@ -67,7 +68,7 @@ export default function BaziStudio() {
       mark={<span lang="zh" className="flex h-6 w-6 items-center justify-center rounded bg-[#B3171D] text-[13px] font-bold text-[#F7DE9A]">命</span>}
       toolbar={<>{S.toolbar}<ToolSep /><ToolSelect<Sex> label="Luck direction for" value={sex} onChange={setSex} options={[{ id: "male", label: "Male" }, { id: "female", label: "Female" }]} /></>}
       status={data ? <><span>Year of the {data.res.animal} · solar year {data.res.solarYear}</span><span className="hidden sm:inline">· Day Master {STEMS[data.res.dayMaster.stem]} {data.res.dayMaster.stemElement}</span>{S.birth?.timeUnknown && <span>· No hour pillar</span>}</> : <span>No chart open</span>}
-      disclaimer="BaZi describes traditional symbolism, not fixed fate. It is not a substitute for professional advice."
+      disclaimer={disclaim("BaZi describes traditional symbolism, not fixed fate. It is not a substitute for professional advice.")}
       dialogs={<>{S.dialogs}<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use BaZi Four Pillars" lines={[
         "Open a chart from the welcome screen, File › New chart, or a saved chart.",
         "Four Pillars shows stems, branches, hidden stems and the Ten Gods relative to your Day Master.",

@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { cn } from "@/lib/utils";
 import { UNI, durationLabel, fee, inr, totalHours, type Course } from "@/data/university";
 import { Crest } from "./Crest";
+import { disclaim } from "@/config/disclaimer";
 
 export const BASE = UNI.base;
 export const NAV: [string, string][] = [
@@ -128,7 +129,7 @@ function Footer() {
   );
 }
 
-export const UNI_DISCLAIMER = "The University of Astro Prophecies is the learning wing of Astro Prophecies, not a university recognised by the UGC or any government body. Certificates, diplomas and designations are issued by Astro Prophecies to recognise completed study; they are not academic degrees or licences. Astrology is a traditional practice taught for reflection and guidance, not a science that can promise outcomes.";
+export const UNI_DISCLAIMER = disclaim("The University of Astro Prophecies is the learning wing of Astro Prophecies, not a university recognised by the UGC or any government body. Certificates, diplomas and designations are issued by Astro Prophecies to recognise completed study; they are not academic degrees or licences. Astrology is a traditional practice taught for reflection and guidance, not a science that can promise outcomes.");
 
 /** The Student's Corner lives inside the Astro Prophecies site: master header, sidebar and footer around its own university bar. */
 export function UniShell({ children }: { children: ReactNode }) {

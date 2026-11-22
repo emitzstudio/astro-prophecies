@@ -13,6 +13,7 @@ import {
 } from "@/lib/vastu";
 import { cn } from "@/lib/utils";
 import { BrandWatermark } from "@/components/BrandWatermark";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "zones", label: "16 Zones", icon: Compass },
@@ -103,7 +104,7 @@ export default function VastuStudio() {
         {score != null && <span className="ml-auto shrink-0 rounded-full bg-[var(--st-accent)] px-3 py-1 text-[12px] font-bold text-white">Home score {score}%</span>}
       </>}
       status={feng ? <><span>Feng Shui</span><span>· Annual centre star {annualCentre(year)} ({year})</span><span className="hidden sm:inline">· Eight Mansions Kua · Bagua</span></> : <><span>{filled} of {ROOMS.length} rooms placed</span><span className="hidden sm:inline">· Annual centre star {annualCentre(year)} ({year})</span><span className="hidden md:inline">· Simple fixes before purchases</span></>}
-      disclaimer="Vastu and Feng Shui are traditional design philosophies. Suggestions are for reflection; consult a qualified architect or engineer before structural changes."
+      disclaimer={disclaim("Vastu and Feng Shui are traditional design philosophies. Suggestions are for reflection; consult a qualified architect or engineer before structural changes.")}
       dialogs={<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Vastu & Feng Shui Studio" lines={[
         "Switch between the Vastu and Feng Shui sub-programs with the toggle at the left of the toolbar.",
         "Stand in the centre of your home with a compass (or use the Compass tab on a phone) to find north.",

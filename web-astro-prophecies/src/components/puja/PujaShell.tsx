@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { VENUES, type Puja } from "@/data/puja";
 import { closesAt, countdown, inr, shortDate, tithiLine, useNow, usePujaBookings, type PDay } from "@/lib/puja";
 import { RitualArt, Toran, Rosette } from "./PujaArt";
+import { disclaim } from "@/config/disclaimer";
 
 export const BASE = "/puja-homam";
 export const NAV: [string, string][] = [
@@ -132,7 +133,7 @@ function Footer() {
   );
 }
 
-const PUJA_DISCLAIMER = "A puja is an act of faith. We describe what tradition says about each rite but promise no outcome, and nothing here replaces medical, legal or financial advice. Prices are indicative until confirmed in writing. We never perform rites intended to harm or control anyone.";
+const PUJA_DISCLAIMER = disclaim("A puja is an act of faith. We describe what tradition says about each rite but promise no outcome, and nothing here replaces medical, legal or financial advice. Prices are indicative until confirmed in writing. We never perform rites intended to harm or control anyone.");
 
 /** Puja & Homam lives inside the Astro Prophecies site: master header, sidebar and footer around its own section bar. */
 export function PujaShell({ children }: { children: ReactNode }) {

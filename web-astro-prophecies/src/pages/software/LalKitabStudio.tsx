@@ -13,6 +13,7 @@ import { Pane, DataTable } from "@/components/studio/ui";
 import { MethodNote, Tone, P } from "@/components/studio/kit";
 import { SoftwareShell, ToolBtn, ToolSep, useBirthStudio, useShellTab, HelpDialog, type ShellMenu } from "@/components/studio/SoftwareShell";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "kundli", label: "Lal Kitab Kundli", icon: BookOpen },
@@ -284,7 +285,7 @@ export default function LalKitabStudio() {
       toolbar={<>{S.toolbar}<ToolSep /><ToolBtn icon={Printer} label="Print" onClick={print} disabled={!birth} /></>}
       printHeader={birth && <p className="mt-1 text-sm"><b>{birth.name || "Chart"}</b> · Lal Kitab · born {birth.date} {birth.time} · {birth.place}</p>}
       status={c ? <><span>Lal Kitab fixed houses · sidereal (Lahiri)</span><span className="hidden sm:inline">· age {age}</span></> : <span>No chart open</span>}
-      disclaimer="Lal Kitab remedies are traditional and for reflection and good conduct. They are not a guarantee and never replace medical, legal or financial advice."
+      disclaimer={disclaim("Lal Kitab remedies are traditional and for reflection and good conduct. They are not a guarantee and never replace medical, legal or financial advice.")}
       dialogs={<>{S.dialogs}<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Lal Kitab Studio" lines={[
         "Lal Kitab Kundli shows your chart with Aries always as house 1, the way Lal Kitab reads it, plus each planet's state.",
         "Planets in Houses explains each planet's result in its house.",

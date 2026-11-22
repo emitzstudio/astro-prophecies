@@ -10,8 +10,9 @@ import {
 } from "@/lib/tarot";
 import { ArtCredit, BACKS, CardBack, CardFace, FACES, Segmented, TarotNav, TipsCarousel, Toggle, useTarotSettings } from "@/components/tarot/TarotParts";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
-const TAROT_DISCLAIMER = "Tarot readings are for reflection and entertainment. They are not predictions and are no substitute for medical, legal, financial or psychological advice.";
+const TAROT_DISCLAIMER = disclaim("Tarot is offered for reflection and entertainment.");
 const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const useDaily = () => useLocalState<{ date: string; code: string } | null>("ap.tarot.daily.v1", null);
 

@@ -18,6 +18,7 @@ import { KP_SETTINGS, KP_249, kpSignifies } from "@/lib/astro/prashna";
 import { KundliOverview } from "@/components/studio/KundliTab";
 import { DEFAULT_PREFS } from "@/components/studio/prefs";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "kundli", label: "Kundli", icon: LayoutDashboard },
@@ -68,7 +69,7 @@ export default function KpStudio() {
       mark={<span className="flex h-6 w-6 items-center justify-center rounded-sm border border-[var(--st-title-ink)] text-[10px] font-black tracking-tight text-[var(--st-title-ink)]">KP</span>}
       toolbar={<>{S.toolbar}<ToolSep /><ToolSelect<ChartStyle> label="Chart style" value={style} onChange={(v) => { setStyle(v); if (tab !== "kundli") go("chart"); }} options={CHART_STYLES} /></>}
       status={data?.chart.timeKnown ? <><span>KP (Krishnamurti) ayanamsa {formatDeg(data.chart.ayanamsa)}</span><span>· Placidus</span><span className="hidden sm:inline">· Mean nodes</span></> : <span>{data ? "Birth time needed" : "No chart open"}</span>}
-      disclaimer="KP astrology is presented for study and reflection. It is not a substitute for professional advice."
+      disclaimer={disclaim("KP astrology is presented for study and reflection. It is not a substitute for professional advice.")}
       dialogs={<>{S.dialogs}<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use KP Studio" lines={[
         "Open a chart with an accurate birth time; saved charts are shared with every program.",
         "Kundli: D1, Bhava Chalit, D9 and SAV charts cast with KP ayanamsa and Placidus cusps, with key information, running dashas and planetary positions with star and sub lords.",

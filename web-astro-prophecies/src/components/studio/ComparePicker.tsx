@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Globe2, Search, Star } from "lucide-react";
-import { SignInButton } from "@/components/account/AccountParts";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { BirthForm } from "@/components/forms/BirthForm";
 import { useSavedCharts } from "@/lib/storage";
@@ -26,7 +25,7 @@ export function ComparePicker({ open, title, initial, onPick, onClose }: { open:
           ))}
         </div>
         {mode === "saved" ? (
-          !signedIn ? <SignInButton reason="Sign in with Google to use your saved charts, or enter new birth details instead." /> : (
+          !signedIn ? <p className="text-sm text-plum/70">Saved charts are paused for now. Enter new birth details instead.</p> : (
             <div className="space-y-2">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-plum/50" aria-hidden />

@@ -21,6 +21,7 @@ import { judgeKp, judgeTajik, kpPrashnaChart, tajikAspectList, KP_249, VERDICT_L
 import { KundliOverview } from "@/components/studio/KundliTab";
 import { DEFAULT_PREFS } from "@/components/studio/prefs";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "question", label: "Question", icon: HelpCircle },
@@ -102,7 +103,7 @@ export default function PrashnaStudio() {
         <ToolSelect<ChartStyle> label="Chart style" value={style} onChange={setStyle} options={CHART_STYLES} />
       </>}
       status={<><span>{formatDate(at, city.tz, { weekday: "short", day: "numeric", month: "short", year: "numeric" })} {formatTime(at, city.tz)}</span><span>· {cityLabel(city).split(",")[0]}</span><span className="hidden sm:inline">· Tajik {SHORT[tj.verdict]} · KP {SHORT[kj.verdict]}</span></>}
-      disclaimer="Prashna is a rule-based study aid applying classical rules mechanically — not a prediction. Health, legal, money and safety decisions belong with qualified professionals."
+      disclaimer={disclaim("Prashna is a rule-based study aid applying classical rules mechanically — not a prediction. Health, legal, money and safety decisions belong with qualified professionals.")}
       dialogs={<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Prashna Studio" lines={[
         "Choose one of 50 questions, or type your own and it is matched to the right house.",
         "The chart is cast for the moment and place you ask. Use Now to recast; File › Copy link to this question keeps the exact moment.",

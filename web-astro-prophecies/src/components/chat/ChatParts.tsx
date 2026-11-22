@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { CalendarCheck, Coins, Loader2, Lock, UserRound } from "lucide-react";
+import { signInOpen } from "@/config/access";
 import { useAuth } from "@/hooks/useAuth";
 
 export function GoogleMark() {
@@ -16,6 +17,13 @@ export function GoogleMark() {
 
 export function SignInCard({ reason, title = "Sign in to continue", note }: { reason: string; title?: string; note?: ReactNode }) {
   const { signIn, isSigningIn, error, clearError } = useAuth();
+  if (!signInOpen()) return (
+    <div className="card-cream p-5 text-center" role="status">
+      <Lock className="mx-auto h-8 w-8 text-gold" aria-hidden />
+      <h2 className="mt-2 font-display text-2xl font-semibold text-plum">Paused for now</h2>
+      <p className="mx-auto mt-1 max-w-xs text-sm text-plum/75">This feature needs an account and is not open to the public at the moment. All the free studios and tools remain open.</p>
+    </div>
+  );
   return (
     <div className="card-cream p-5 text-center">
       <Lock className="mx-auto h-8 w-8 text-gold" aria-hidden />

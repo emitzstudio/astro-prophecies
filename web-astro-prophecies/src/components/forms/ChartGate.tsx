@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Bookmark, Globe2, Star } from "lucide-react";
-import { SignInButton } from "@/components/account/AccountParts";
 import { BirthForm } from "./BirthForm";
 import { Container } from "@/components/layout/PageShell";
 import { useBirthFromQuery } from "@/lib/useBirth";
@@ -40,7 +39,7 @@ export function ChartGate({ children, intro, submitLabel, hideName }: { children
         ) : (
           signedIn
             ? <p className="mt-3 text-sm text-plum/70">Charts you save from a Kundli appear here for one-tap reuse.</p>
-            : <><p className="mt-3 text-sm text-plum/70">Sign in to reuse your saved charts and the Famous Charts in one tap. Saved charts are private to you.</p><SignInButton compact className="mt-3" /></>
+            : <p className="mt-3 text-sm text-plum/70">Saved charts are paused for now. Enter birth details to open the chart.</p>
         )}
       </aside>
     </Container>

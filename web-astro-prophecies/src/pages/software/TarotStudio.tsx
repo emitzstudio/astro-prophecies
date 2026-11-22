@@ -13,6 +13,7 @@ import {
   interpret, encodeDraw, decodeDraw, type Drawn, type Reading, type TarotCard, type Suit,
 } from "@/lib/tarot";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "table", label: "Reading Table", icon: Sparkles },
@@ -87,7 +88,7 @@ export default function TarotStudio() {
         <ToolSelect label="Reversals" value={settings.reversals ? "on" : "off"} onChange={(v) => setSettings({ ...settings, reversals: v === "on" })} options={[{ id: "off", label: "Upright only" }, { id: "on", label: "Allow reversed" }]} />
       </>}
       status={<><span>78-card Rider–Waite–Smith deck (1909 art, public domain)</span><span className="hidden sm:inline">· {journal.length} journal entries</span><span className="hidden md:inline">· Journal is private to your account</span></>}
-      disclaimer="Tarot is a tool for reflection, not prediction. It does not replace medical, legal, financial or psychological advice."
+      disclaimer={disclaim("Tarot is a tool for reflection, not prediction. It does not replace medical, legal, financial or psychological advice.")}
       dialogs={<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Tarot Studio" lines={[
         "Reading Table: choose a spread, hold your question in mind, shuffle, then pick cards from the fanned deck.",
         "Click each face-down card to turn it over. Select a turned card to read its meaning in that position.",

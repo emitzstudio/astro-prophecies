@@ -15,6 +15,7 @@ import {
   WESTERN_IDS, TROPICAL, W_PLANET, W_SIGN, W_HOUSE, ASPECT_TEXT, placementText, crossAspects, transitChart, progressed, solarReturn, balance, EL_TEXT,
 } from "@/lib/astro/western-pro";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "natal", label: "Natal Chart", icon: Orbit },
@@ -68,7 +69,7 @@ export default function WesternStudio() {
       mark={<Orbit className="h-6 w-6 rounded-full bg-[var(--st-title-ink)] p-1 text-[var(--st-title)]" aria-hidden />}
       toolbar={<>{S.toolbar}<ToolSep /><ToolSelect<HouseSystem> label="Houses" value={houses} onChange={setHouses} options={HOUSE_OPTS} /></>}
       status={data ? <><span>Tropical zodiac · {HOUSE_LABELS[houses]}</span>{data.chart.placidusFallback && <span>· Porphyry used at this latitude</span>}<span className="hidden sm:inline">· {S.birth?.place}</span></> : <span>No chart open</span>}
-      disclaimer="Astrology describes symbolism and tendencies; it is not a prediction and not a substitute for professional advice."
+      disclaimer={disclaim("Astrology describes symbolism and tendencies; it is not a prediction and not a substitute for professional advice.")}
       dialogs={<>{S.dialogs}<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Western Astrology Studio" lines={[
         "File › New chart (or the welcome screen) opens a chart; saved charts are shared with every program.",
         "Natal Chart: wheel, positions and plain-language placements. Click a sign on the wheel to rotate it.",

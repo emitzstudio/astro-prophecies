@@ -76,10 +76,6 @@ const MyCharts = lazy(() => import("./pages/MyCharts"));
 const LegalHub = lazy(() => import("./pages/Legal").then((m) => ({ default: m.LegalHub })));
 const LegalDoc = lazy(() => import("./pages/Legal").then((m) => ({ default: m.LegalDoc })));
 const YogaDetail = lazy(() => import("./pages/YogaDetail"));
-const LibraryHub = lazy(() => import("./pages/Library").then((m) => ({ default: m.LibraryHub })));
-const LibraryBookPage = lazy(() => import("./pages/Library").then((m) => ({ default: m.LibraryBookPage })));
-const LibraryReader = lazy(() => import("./pages/Library").then((m) => ({ default: m.LibraryReader })));
-const LibrarySubject = lazy(() => import("./pages/LibrarySubjects").then((m) => ({ default: m.LibrarySubject })));
 const ChatPage = lazy(() => import("./pages/Chat"));
 const AskPage = lazy(() => import("./pages/Ask"));
 const AuthCallback = lazy(() => import("./pages/AuthCallback"));
@@ -170,10 +166,6 @@ const App = () => (
           <Route path="/famous" element={<FamousHub />} />
           <Route path="/famous/:slug" element={<FamousPersonPage />} />
           <Route path="/remedies" element={<Remedies />} />
-          <Route path="/library" element={<LibraryHub />} />
-          <Route path="/library/subject/:slug" element={<LibrarySubject />} />
-          <Route path="/library/:slug" element={<LibraryBookPage />} />
-          <Route path="/library/:slug/read" element={<LibraryReader />} />
           <Route path="/learn" element={<Navigate to="/university" replace />} />
           <Route path="/university" element={<UniHome />} />
           <Route path="/university/courses" element={<UniCourses />} />

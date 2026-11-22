@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { PenLine, Eraser, Upload, Printer, X, ScanLine, Layers3 } from "lucide-react";
+import { PenLine, Eraser, Upload, Printer, X, ScanLine, FileText } from "lucide-react";
+import HandwritingPane from "./HandwritingPane";
+import { DISCLAIMER_SHORT } from "@/config/disclaimer";
 import { SoftwareShell, ToolBtn, ToolSep, HelpDialog, type ShellMenu } from "@/components/studio/SoftwareShell";
 import { Pane } from "@/components/studio/ui";
 import { FIELD, BTN, BTN_GHOST, Field, MethodNote, P, H3, Tone } from "@/components/studio/kit";
@@ -18,7 +20,10 @@ const THEME: Record<string, string> = {
   "--st-sel": "#F3DFC0", "--st-line": "#D3B98C", "--st-ink": "#3A1A14", "--st-accent": "#7A1F2B", "--st-zebra": "#EEDDBF",
 };
 
-const TABS = [{ id: "analysis", label: "Signature analysis", icon: PenLine }] as const;
+const TABS = [
+  { id: "signature", label: "Signature analysis", icon: PenLine },
+  { id: "handwriting", label: "Handwriting analysis", icon: FileText },
+] as const;
 
 type Kind = "signature" | "handwriting";
 interface Sample { metrics: Metrics; preview: string; kind: Kind }
@@ -29,6 +34,7 @@ const PAD_W = 900, PAD_H = 300;
 export default function GraphologyStudio() {
   const nav = useNavigate();
   const [help, setHelp] = useState(false);
+  const [tab, setTab] = useState<string>("signature");
   const [sample, setSample] = useState<Sample | null>(null);
   const [school, setSchool] = useState("trait");
   const [name, setName] = useState("");
@@ -56,21 +62,23 @@ export default function GraphologyStudio() {
   ];
 
   return (
-    <SoftwareShell app="Graphology Studio" docTitle="Handwriting & signature" vars={THEME} menus={menus} tabs={TABS} tab="analysis" onTab={() => undefined}
+    <SoftwareShell app="Graphology Studio" docTitle="Handwriting & signature" vars={THEME} menus={menus} tabs={TABS} tab={tab} onTab={setTab}
       toolbar={<>
         <ToolBtn icon={Printer} label="Print" onClick={() => window.print()} disabled={!sample} />
         <ToolBtn icon={Eraser} label="Erase sample" onClick={erase} disabled={!sample} />
       </>}
-      status={<><span>{sample ? `${sample.kind === "signature" ? "Signature" : "Handwriting"} sample loaded` : "No sample loaded"}</span><span className="hidden sm:inline">· Measured in your browser, never uploaded</span></>}
-      disclaimer="For reflection and learning only. Graphology is a traditional practice and is not scientifically validated. Guidance, not a guarantee."
+      status={<><span>{tab === "handwriting" ? "Handwriting analysis" : sample ? "Signature sample loaded" : "No signature loaded"}</span><span className="hidden sm:inline">· Measured in your browser, never uploaded</span></>}
+      disclaimer={DISCLAIMER_SHORT}
       dialogs={<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Graphology Studio" lines={[
+        "Two tabs: Signature analysis (one signature) and Handwriting analysis (a page of ordinary writing, four or more lines).",
         "Type the person's name, then upload a clear photo of the signature or draw it on the pad.",
+        "On the Handwriting tab, photograph a page written naturally in dark ink. You get a reading of mind, emotions, confidence, relationships, work, money, energy and calm, with good aspects, areas for gentle attention and exercises to improve.",
         "Everything appears on this one page: the signature with numbered arrows on each sign found, readings for money, career, confidence, relationships, mind, energy and strokes to refine, then corrections to try.",
         "Further down: suggested signatures for the name, readings through classical schools, and the measurements.",
         "Optional details (legibility, size in cm) sharpen a few signs.",
         "The picture is measured on this device and is never sent anywhere. Erase it any time.",
       ]} />}>
-      <div className="space-y-3 p-3">
+      {tab === "handwriting" ? <HandwritingPane /> : <div className="space-y-3 p-3">
         <InputPane name={name} setName={setName} inp={inp} setInp={setInp} onSample={take} />
         {sample && (
           <div ref={resultsRef} className="scroll-mt-3 space-y-3">
@@ -78,7 +86,7 @@ export default function GraphologyStudio() {
           </div>
         )}
         {!sample && <SignatureSuggestions name={name} />}
-      </div>
+      </div>}
     </SoftwareShell>
   );
 }
@@ -86,7 +94,7 @@ export default function GraphologyStudio() {
 /* ───────── Input ───────── */
 
 function InputPane({ name, setName, inp, setInp, onSample }: { name: string; setName: (v: string) => void; inp: SymbolInput; setInp: (v: SymbolInput) => void; onSample: (s: Sample) => void }) {
-  const [kind, setKind] = useState<Kind>("signature");
+  const kind: Kind = "signature";
   const [mode, setMode] = useState<"upload" | "pad">("upload");
   return (
     <div className="grid gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -94,20 +102,12 @@ function InputPane({ name, setName, inp, setInp, onSample }: { name: string; set
         <Field label="Name of the person (as written in the signature)">
           <input className={FIELD} value={name} maxLength={60} placeholder="e.g. Vinod Kumar" onChange={(e) => setName(e.target.value)} />
         </Field>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <Field label="What are you analysing?">
-            <select className={FIELD} value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
-              <option value="signature">A signature</option>
-              <option value="handwriting">A line or two of handwriting</option>
-            </select>
-          </Field>
-          <Field label="How will you add it?">
-            <select className={FIELD} value={mode} onChange={(e) => setMode(e.target.value as "upload" | "pad")}>
-              <option value="upload">Upload a photo or scan</option>
-              <option value="pad">Draw on the pad</option>
-            </select>
-          </Field>
-        </div>
+        <Field label="How will you add it?">
+          <select className={FIELD} value={mode} onChange={(e) => setMode(e.target.value as "upload" | "pad")}>
+            <option value="upload">Upload a photo or scan</option>
+            <option value="pad">Draw on the pad</option>
+          </select>
+        </Field>
         <div className="grid gap-2 sm:grid-cols-2">
           <Field label="Optional: could a stranger read it?">
             <select className={FIELD} value={inp.legibility} onChange={(e) => setInp({ ...inp, legibility: e.target.value as SymbolInput["legibility"] })}>
@@ -122,7 +122,7 @@ function InputPane({ name, setName, inp, setInp, onSample }: { name: string; set
       </Pane>
       <Pane title="The sample" bodyClass="space-y-3 p-3">
         {mode === "upload" ? <Upload3 kind={kind} onSample={onSample} /> : <Pad kind={kind} onSample={onSample} />}
-        <P>Best results: dark ink on plain white paper, even light, the writing filling most of the picture, no lines or shadows. For handwriting, write at least one full line.</P>
+        <P>Best results: dark ink on plain white paper, even light, the writing filling most of the picture, no lines or shadows. For a full page of handwriting, use the Handwriting analysis tab.</P>
       </Pane>
     </div>
   );

@@ -5,6 +5,7 @@
 // Facts for study only: no forecasts about any country, state, government or person.
 
 import type { Source } from "./famous";
+import { disclaim } from "@/config/disclaimer";
 
 export interface Nation {
   slug: string;
@@ -95,6 +96,6 @@ export const NATIONS: Nation[] = [
 ];
 
 export const NATIONS_DISCLAIMER =
-  "Charts are for study from public-record dates only; no forecasts about any country, state, party or person. We never invent a birth time.";
+  disclaim("Charts are for study from public-record dates only; no forecasts about any country, state, party or person. We never invent a birth time.");
 export const PARTIES_DISCLAIMER =
-  "Party charts are for study from public-record founding dates only; no forecasts about any party, leader, election or person. We never invent a time.";
+  disclaim("Party charts are for study from public-record founding dates only; no forecasts about any party, leader, election or person. We never invent a time.");

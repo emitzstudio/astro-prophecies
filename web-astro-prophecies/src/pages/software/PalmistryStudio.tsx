@@ -11,13 +11,14 @@ import { prepare, fitHand, type Prepared, type HandFit } from "@/lib/palmistry/m
 import { ANCHOR_STEPS, LINES, MOUNTS, type P as Pt } from "@/lib/palmistry/template";
 import { palmSigns, PALM_AREAS, palmTraits, compareNotes, eventWindows, lineValue, LINE_TEXT, mountText, mountLabel, type HandId } from "@/lib/palmistry/signs";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const THEME: Record<string, string> = {
   "--st-title": "#3B0F18", "--st-title-ink": "#F6E3B8", "--st-bg": "#FBF4E8", "--st-head": "#EFE0C6", "--st-pane": "#FFFBF3",
   "--st-sel": "#F3DFC0", "--st-line": "#D3B98C", "--st-ink": "#3A1A14", "--st-accent": "#7A1F2B", "--st-zebra": "#EEDDBF",
 };
 const TABS = [{ id: "reading", label: "Palm reading", icon: Hand }] as const;
-const DISCLAIMER = "This reading draws on knowledge from the shastras and classic books of palmistry handed down by sages and gurus. Please take it as directional information only, for reflection. We do not claim that any event will happen as written. It is not medical, legal or financial advice.";
+const DISCLAIMER = disclaim("Palm readings describe traditional symbolism only.");
 
 interface HandState { prep: Prepared; pts: Pt[]; fit: HandFit | null }
 const HANDS: { id: HandId; label: string; note: string }[] = [

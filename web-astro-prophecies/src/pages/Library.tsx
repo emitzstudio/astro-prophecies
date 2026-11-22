@@ -7,6 +7,7 @@ import { useLocalState } from "@/lib/storage";
 import NotFound from "./NotFound";
 import { SubjectCards } from "./LibrarySubjects";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const STATUS_STYLE = {
   full: "bg-teal/15 text-teal",
@@ -308,7 +309,7 @@ export function LibraryReader() {
   );
 
   return (
-    <PageShell title={`${book.title} · Library`} realm="realm-library" disclaimer="Classic texts are reproduced for study as published. Tarot is offered as a tool for reflection, not prediction.">
+    <PageShell title={`${book.title} · Library`} realm="realm-library" disclaimer={disclaim("Classic texts are reproduced for study as published. Tarot is offered as a tool for reflection, not prediction.")}>
       <div className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent" aria-hidden><div className="h-full bg-gradient-to-r from-saffron to-magenta" style={{ width: `${progress * 100}%` }} /></div>
       <div className="sticky top-[var(--nav-h)] z-20 border-b border-gold/30 bg-cream/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1320px] items-center gap-2 px-4 py-2 sm:px-6">

@@ -10,6 +10,7 @@ import { computeChart, planet, nakshatraOf, type ChartData } from "@/lib/astro/e
 import { DEFAULT_SETTINGS } from "@/lib/astro/engine";
 import { SIGNS, PLANET_NAMES, VEDIC_PLANETS, NAKSHATRAS, formatDeg, degInSign, signOf, norm360, type PlanetId } from "@/lib/astro/constants";
 import { cn } from "@/lib/utils";
+import { disclaim } from "@/config/disclaimer";
 
 const TABS = [
   { id: "links", label: "Planet Links", icon: Link2 },
@@ -82,7 +83,7 @@ export default function NadiStudio() {
       mark={<ScrollText className="h-5 w-5 text-[var(--st-title-ink)]" aria-hidden />}
       toolbar={S.toolbar}
       status={data ? <><span>Sidereal (Lahiri) · sign-based links</span><span className="hidden sm:inline">· Mean nodes</span></> : <span>No chart open</span>}
-      disclaimer="Nadi techniques are shown for study and reflection. Astro Prophecies does not offer palm-leaf readings."
+      disclaimer={disclaim("Nadi techniques are shown for study and reflection. Astro Prophecies does not offer palm-leaf readings.")}
       dialogs={<>{S.dialogs}<HelpDialog open={help} onClose={() => setHelp(false)} title="How to use Nadi Studio" lines={[
         "Planet Links: every planet with the planets in the same sign, in trine (5th, 9th), and next to it (2nd, 12th) and opposite (7th).",
         "Karakas: the natural significators, and which other planets touch them.",

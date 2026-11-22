@@ -6,6 +6,7 @@ Disallow: /astrologers
 Disallow: /shop
 Disallow: /store
 Disallow: /business
+Disallow: /library
 Disallow: /admin
 Disallow: /reports
 Disallow: /consult
@@ -21,6 +22,7 @@ Disallow: /astrologers
 Disallow: /shop
 Disallow: /store
 Disallow: /business
+Disallow: /library
 Disallow: /admin
 Disallow: /reports
 Disallow: /consult
@@ -36,6 +38,7 @@ Disallow: /astrologers
 Disallow: /shop
 Disallow: /store
 Disallow: /business
+Disallow: /library
 Disallow: /admin
 Disallow: /reports
 Disallow: /consult
@@ -51,6 +54,7 @@ Disallow: /astrologers
 Disallow: /shop
 Disallow: /store
 Disallow: /business
+Disallow: /library
 Disallow: /admin
 Disallow: /reports
 Disallow: /consult
@@ -66,6 +70,7 @@ Disallow: /astrologers
 Disallow: /shop
 Disallow: /store
 Disallow: /business
+Disallow: /library
 Disallow: /admin
 Disallow: /reports
 Disallow: /consult
