@@ -6,11 +6,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import Index from "./pages/Index";
-const UniHome = lazy(() => import("./pages/university/UniHome"));
-const UniCourses = lazy(() => import("./pages/university/UniCourses"));
-const UniCourse = lazy(() => import("./pages/university/UniCourse"));
-const UniCertificates = lazy(() => import("./pages/university/UniCertificates"));
-const UniAdmissions = lazy(() => import("./pages/university/UniAdmissions"));
 import NotFound from "./pages/NotFound";
 import { LockedPage } from "@/components/Locked";
 import { LOCKED_PREFIXES } from "@/config/locked";
@@ -70,7 +65,6 @@ const TarotLearn = lazy(() => import("./pages/Tarot").then((m) => ({ default: m.
 const TarotQuiz = lazy(() => import("./pages/Tarot").then((m) => ({ default: m.TarotQuiz })));
 const VedicHub = lazy(() => import("./pages/Traditions").then((m) => ({ default: m.VedicHub })));
 const Remedies = lazy(() => import("./pages/Remedies"));
-const LearnArticle = lazy(() => import("./pages/Learn").then((m) => ({ default: m.LearnArticle })));
 const Consult = lazy(() => import("./pages/Services").then((m) => ({ default: m.Consult })));
 const MyCharts = lazy(() => import("./pages/MyCharts"));
 const LegalHub = lazy(() => import("./pages/Legal").then((m) => ({ default: m.LegalHub })));
@@ -166,13 +160,6 @@ const App = () => (
           <Route path="/famous" element={<FamousHub />} />
           <Route path="/famous/:slug" element={<FamousPersonPage />} />
           <Route path="/remedies" element={<Remedies />} />
-          <Route path="/learn" element={<Navigate to="/university" replace />} />
-          <Route path="/university" element={<UniHome />} />
-          <Route path="/university/courses" element={<UniCourses />} />
-          <Route path="/university/course/:slug" element={<UniCourse />} />
-          <Route path="/university/certificates" element={<UniCertificates />} />
-          <Route path="/university/admissions" element={<UniAdmissions />} />
-          <Route path="/learn/:slug" element={<LearnArticle />} />
           <Route path="/consult" element={<RequireAdmin><Consult /></RequireAdmin>} />
           {/* Closed sections (src/config/locked.ts): their pages are not even in the bundle. */}
           {LOCKED_PREFIXES.flatMap((b) => [

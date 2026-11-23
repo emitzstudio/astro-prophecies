@@ -11,8 +11,8 @@ const today = new Date().toISOString().slice(0, 10);
 const stat = [
   ["/", 1], ["/software", 0.9], ...["astrology","numerology","graphology","palmistry","vastu","tarot","western","chinese","hellenistic","matching","prashna","kp","varshaphal","lalkitab","nadi"].map((s) => ["/software/" + s, 0.9]),
   ["/panchang", 0.8], ["/calculators", 0.8], ["/chakras", 0.6], ["/tarot", 0.8], ["/tarot/cards", 0.6], ["/tarot/learn", 0.6], ["/tarot/quiz", 0.5], ["/vedic", 0.7],
-  ["/nations", 0.7], ["/parties", 0.6], ["/famous", 0.7], ["/remedies", 0.6], ["/university", 0.7], ["/university/courses", 0.6],
-  ["/university/certificates", 0.5], ["/university/admissions", 0.5], ["/legal", 0.3], ["/ask", 0.5],
+  ["/nations", 0.7], ["/parties", 0.6], ["/famous", 0.7], ["/remedies", 0.6],
+   ["/legal", 0.3], ["/ask", 0.5],
 ];
 const dyn = (arr, pre, pri) => (arr ?? []).filter((x) => x.slug).map((x) => [`${pre}/${x.slug}`, pri]);
 const all = [...stat, ...dyn(FAMOUS, "/famous", 0.5), ...dyn(NATIONS, "/nations", 0.5), ...dyn(PARTIES, "/parties", 0.4), ...dyn(CALCULATORS, "/calculators", 0.6),
